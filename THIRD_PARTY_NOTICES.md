@@ -2,7 +2,8 @@
 
 ## Fluent Emoji
 
-The fairy in `src/components/fairy.tsx` is adapted from
+The artwork in `src/components/fairy.tsx` and
+`src/components/butterfly.tsx` is adapted from
 [Fluent Emoji](https://github.com/microsoft/fluentui-emoji).
 
 MIT License

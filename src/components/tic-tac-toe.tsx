@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Blossom } from "@/components/blossom";
+import { PlayerIcon } from "@/components/player-icon";
 import { ScoreBoard } from "@/components/score-board";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,19 +11,22 @@ import {
   newGame,
   otherPlayer,
   play,
-  PLAYERS,
+  PLAYER_NAMES,
 } from "@/lib/game";
 import { addScore } from "@/lib/scores";
 
-function getMessage({ board, turn }: Game) {
-  const outcome = getOutcome(board);
+function Message({ game }: { game: Game }) {
+  const outcome = getOutcome(game.board);
   if (outcome.status === "draw") return "It’s a draw!";
-  if (outcome.status === "won") {
-    const { name, emoji } = PLAYERS[outcome.winner];
-    return `${name} wins! ${emoji}`;
-  }
-  const { name, emoji } = PLAYERS[turn];
-  return `${name}’s turn ${emoji}`;
+
+  const won = outcome.status === "won";
+  const player = won ? outcome.winner : game.turn;
+  return (
+    <>
+      {`${PLAYER_NAMES[player]}${won ? " wins!" : "’s turn"}`}
+      <PlayerIcon player={player} />
+    </>
+  );
 }
 
 export function TicTacToe() {
@@ -56,9 +60,9 @@ export function TicTacToe() {
         <div className="w-full max-w-[min(34rem,62dvh)] md:col-start-2 md:row-span-2 md:row-start-1 md:max-w-[min(38rem,85dvh)] md:self-center md:justify-self-end">
           <p
             role="status"
-            className="relative z-10 mb-4 text-center text-3xl leading-tight font-bold"
+            className="relative z-10 mb-4 flex items-center justify-center gap-2 text-3xl leading-tight font-bold"
           >
-            {getMessage(game)}
+            <Message game={game} />
           </p>
           <div
             role="group"

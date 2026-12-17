@@ -1,3 +1,4 @@
+import { PlayerIcon } from "@/components/player-icon";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -6,7 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { PLAYERS } from "@/lib/game";
+import { type Player, PLAYER_NAMES } from "@/lib/game";
 import { resetScores, useScores } from "@/lib/scores";
 
 export function ScoreBoard() {
@@ -33,13 +34,15 @@ export function ScoreBoard() {
       <CardContent>
         <dl className="grid grid-cols-3 text-center">
           <Score
-            label={`${PLAYERS.fairy.emoji} Fairy`}
+            label={PLAYER_NAMES.fairy}
+            player="fairy"
             value={scores.fairy}
             className="text-petal-fairy"
           />
           <Score label="Draws" value={scores.draws} />
           <Score
-            label={`${PLAYERS.butterfly.emoji} Butterfly`}
+            label={PLAYER_NAMES.butterfly}
+            player="butterfly"
             value={scores.butterfly}
             className="text-petal-butterfly"
           />
@@ -51,16 +54,21 @@ export function ScoreBoard() {
 
 function Score({
   label,
+  player,
   value,
   className = "",
 }: {
   label: string;
+  player?: Player;
   value: number;
   className?: string;
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <dt className="text-base">{label}</dt>
+      <dt className="flex items-center justify-center gap-1 text-base">
+        {player && <PlayerIcon player={player} />}
+        {label}
+      </dt>
       <dd className={`text-4xl font-extrabold tabular-nums ${className}`}>
         {value}
       </dd>

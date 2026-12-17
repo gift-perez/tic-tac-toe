@@ -13,9 +13,9 @@ export type Game = {
   turn: Player;
 };
 
-export const PLAYERS: Record<Player, { name: string; emoji: string }> = {
-  fairy: { name: "Fairy", emoji: "🧚" },
-  butterfly: { name: "Butterfly", emoji: "🦋" },
+export const PLAYER_NAMES: Record<Player, string> = {
+  fairy: "Fairy",
+  butterfly: "Butterfly",
 };
 
 export const WINNING_LINES: readonly (readonly number[])[] = [

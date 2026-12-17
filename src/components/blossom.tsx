@@ -1,6 +1,6 @@
-import { Fairy } from "@/components/fairy";
+import { PlayerIcon } from "@/components/player-icon";
 import { Sparkles } from "@/components/sparkles";
-import { type Cell, type Player, PLAYERS } from "@/lib/game";
+import { type Cell, type Player, PLAYER_NAMES } from "@/lib/game";
 
 const PETAL_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];
 
@@ -25,7 +25,7 @@ export function Blossom({
   const open = mark === null && nextPlayer !== null;
   const shown = mark ?? nextPlayer;
   const position = `Row ${Math.floor(index / 3) + 1}, column ${(index % 3) + 1}`;
-  const contents = mark ? PLAYERS[mark].name : "empty";
+  const contents = mark ? PLAYER_NAMES[mark] : "empty";
 
   return (
     <button
@@ -64,11 +64,7 @@ export function Blossom({
         aria-hidden="true"
         className="blossom-mark relative text-[length:13cqw] leading-none"
       >
-        {shown === "fairy" ? (
-          <Fairy className="size-[1.2em]" />
-        ) : (
-          shown && PLAYERS[shown].emoji
-        )}
+        {shown && <PlayerIcon player={shown} />}
       </span>
     </button>
   );
